@@ -89,10 +89,21 @@
 
 ## Install
 
-1. [Download Vaulto Note for Mac (DMG)](https://github.com/dirusanov/vaulto-note-mac/releases/latest/download/Vaulto-Note-0.1.1.dmg). Requires **Apple Silicon (M1 or newer)** and **macOS 14+**; Intel Macs are not supported.
+**With [Homebrew](https://brew.sh)** — one line:
+
+```bash
+brew install --cask dirusanov/tap/vaulto-note
+```
+
+**Or download the app:**
+
+1. [Download Vaulto Note for Mac (DMG)](https://github.com/dirusanov/vaulto-note-mac/releases/latest/download/Vaulto-Note.dmg).
 2. Open it and drag **Vaulto Note** onto **Applications**.
-3. Launch Vaulto Note from Applications, then eject the disk image. The app is signed with a Developer ID and notarized by Apple. If macOS asks whether to open an app downloaded from the internet, choose **Open**.
-4. Follow the welcome screens: allow the microphone and Accessibility, pick your key, try your first dictation.
+3. Launch Vaulto Note from Applications, then eject the disk image. The app is signed with a Developer ID and notarized by Apple, so it opens like any App Store app.
+
+Then follow the welcome screens: allow the microphone and Accessibility, pick your key, try your first dictation.
+
+> 🏝 **Got a MacBook with a notch?** Add [Vaulto Island](https://github.com/dirusanov/vaulto-island) (`brew install --cask dirusanov/tap/vaulto-island`) and your dictation shows up right in the notch.
 
 The speech model (about 1.6 GB) downloads once during setup, so keep an internet connection for the first setup. The guide shows progress and offers a retry if downloading fails; after setup dictation works offline. To insert text into other apps, enable Vaulto Note in **System Settings → Privacy & Security → Accessibility** when the guide asks.
 
@@ -205,7 +216,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test   # tests in
 
 ## Roadmap
 
-- [ ] Notarized builds and Homebrew cask
+- [x] Notarized builds and Homebrew cask
 - [x] Automatic app updates (Sparkle)
 - [ ] Sync dictations with the Vaulto Note mobile app (end-to-end encrypted)
 - [ ] Optional AI cleanup of filler words
@@ -215,7 +226,7 @@ Ideas and bug reports are welcome in [Issues](https://github.com/dirusanov/vault
 
 ## Русский
 
-**Vaulto Note для Mac** — бесплатный голосовой ввод на базе Whisper, который работает полностью на вашем Mac. Удерживайте правый ⌥, говорите, отпустите — текст появится там, где стоит курсор, в любом приложении. Около 100 языков с автоопределением (можно смешивать русский и английский в одной фразе), без интернета, без аккаунта и подписки. Скачайте `.dmg` в [релизах](https://github.com/dirusanov/vaulto-note-mac/releases/latest) и перетащите приложение в «Программы»; подписанные и нотариализированные сборки запускаются обычным двойным нажатием. Подготовка такого релиза описана в [инструкции для разработчика](docs/macos-release-ru.md).
+**Vaulto Note для Mac** — бесплатный голосовой ввод на базе Whisper, который работает полностью на вашем Mac. Удерживайте правый ⌥, говорите, отпустите — текст появится там, где стоит курсор, в любом приложении. Около 100 языков с автоопределением (можно смешивать русский и английский в одной фразе), без интернета, без аккаунта и подписки. Установка одной командой: `brew install --cask dirusanov/tap/vaulto-note`. Или [скачайте DMG](https://github.com/dirusanov/vaulto-note-mac/releases/latest/download/Vaulto-Note.dmg) и перетащите приложение в «Программы»; подписанные и нотариализированные сборки запускаются обычным двойным нажатием. Подготовка такого релиза описана в [инструкции для разработчика](docs/macos-release-ru.md).
 
 ## Credits
 

@@ -122,12 +122,16 @@ and no update feed; it is insufficient for a published auto-update release.
    without accessing private keys, run:
    `swift scripts/verify-update.swift "build/Vaulto Note.app" build/release/appcast.xml build/release/Vaulto-Note-<version>.zip`.
 5. Create a GitHub **draft** release tagged `v<version>` at the tested commit.
-   Attach all three artifacts, then publish the draft only after all uploads
+   Attach the DMG, ZIP, `appcast.xml` and the version-less `Vaulto-Note.dmg`
+   (the README's permanent download link), then publish the draft only after all uploads
    complete. Mark it the latest stable release. Do not replace published archives
    without regenerating and republishing the signed feed.
 6. Verify the public feed URL below returns XML, and its ZIP URL downloads the
    exact signed artifact. Check from an older test installation that Update
    downloads, installs and relaunches; verify the new version and existing data.
+7. Homebrew: the [dirusanov/homebrew-tap](https://github.com/dirusanov/homebrew-tap)
+   cask follows the latest release automatically within 6 hours. To update it right
+   away, run its *Update casks* workflow (`gh workflow run bump.yml -R dirusanov/homebrew-tap`).
 
 The permanent feed URL is:
 `https://github.com/dirusanov/vaulto-note-mac/releases/latest/download/appcast.xml`.

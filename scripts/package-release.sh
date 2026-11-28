@@ -107,4 +107,7 @@ build/sparkle-tools/bin/generate_appcast "${SIGNING_ARGS[@]}" \
   --embed-release-notes --maximum-deltas 0 "$FEED_DIR"
 cp "$FEED_DIR/appcast.xml" build/release/appcast.xml
 swift scripts/verify-update.swift "$APP" build/release/appcast.xml "$ZIP"
+# Version-less copy: README links to releases/latest/download/Vaulto-Note.dmg, which
+# must keep working after every release. Byte-identical to the versioned DMG.
+cp "$DMG" build/release/Vaulto-Note.dmg
 shasum -a 256 "$DMG" "$ZIP" build/release/appcast.xml
