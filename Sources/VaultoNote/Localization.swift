@@ -516,6 +516,27 @@ enum L10n {
         "history.clear_confirm": row([
             "Delete all dictations? This can't be undone.", "Удалить все диктовки? Это нельзя отменить.", "Alle Diktate löschen? Das lässt sich nicht rückgängig machen.", "¿Eliminar todos los dictados? No se puede deshacer.", "Supprimer toutes les dictées ? Action irréversible.", "Excluir todos os ditados? Isso não pode ser desfeito.", "删除所有听写记录？此操作无法撤销。", "すべての音声入力を削除しますか？元に戻せません。",
         ]),
+        "island.section": row([
+            "Vaulto Island", "Vaulto Island", "Vaulto Island", "Vaulto Island", "Vaulto Island", "Vaulto Island", "Vaulto Island", "Vaulto Island",
+        ]),
+        "island.section_more": row([
+            "More from Vaulto", "Ещё от Vaulto", "Mehr von Vaulto", "Más de Vaulto", "Plus de Vaulto", "Mais da Vaulto", "更多 Vaulto 应用", "Vaulto のほかのアプリ",
+        ]),
+        "island.toggle": row([
+            "Show dictation in the notch", "Показывать диктовку в чёлке", "Diktat in der Notch anzeigen", "Mostrar el dictado en el notch", "Afficher la dictée dans l'encoche", "Mostrar o ditado no notch", "在刘海中显示听写", "ノッチに音声入力を表示",
+        ]),
+        "island.toggle_detail": row([
+            "While you speak, Vaulto Island shows a red dot, timer and waveform instead of the panel at the bottom", "Пока вы говорите, Vaulto Island показывает красную точку, таймер и волну вместо плашки внизу экрана", "Während Sie sprechen, zeigt Vaulto Island einen roten Punkt, Timer und Wellenform statt der Leiste unten", "Mientras hablas, Vaulto Island muestra un punto rojo, temporizador y onda en lugar del panel inferior", "Pendant que vous parlez, Vaulto Island affiche un point rouge, un minuteur et une onde au lieu du panneau en bas", "Enquanto você fala, o Vaulto Island mostra um ponto vermelho, cronômetro e onda no lugar do painel inferior", "说话时，Vaulto Island 在刘海中显示红点、计时和波形，替代底部面板", "話している間、画面下のパネルの代わりに Vaulto Island が赤い点・タイマー・波形を表示します",
+        ]),
+        "island.pitch": row([
+            "Free Dynamic Island for your MacBook notch: meeting countdown, music — and your dictation", "Бесплатный динамический остров в чёлке MacBook: отсчёт до встреч, музыка — и ваша диктовка", "Kostenlose Dynamic Island für die MacBook-Notch: Meeting-Countdown, Musik – und Ihr Diktat", "Dynamic Island gratis para el notch del MacBook: cuenta atrás de reuniones, música y tu dictado", "Dynamic Island gratuite pour l'encoche du MacBook : compte à rebours des réunions, musique — et votre dictée", "Dynamic Island grátis para o notch do MacBook: contagem para reuniões, música — e seu ditado", "免费的 MacBook 刘海灵动岛：会议倒计时、音乐，以及你的听写", "MacBook のノッチ用無料 Dynamic Island：会議のカウントダウン、音楽、そして音声入力",
+        ]),
+        "island.get": row([
+            "Get it free", "Скачать бесплатно", "Kostenlos laden", "Descargar gratis", "Télécharger", "Baixar grátis", "免费获取", "無料で入手",
+        ]),
+        "island.also_from": row([
+            "ALSO FROM VAULTO", "ЕЩЁ ОТ VAULTO", "AUCH VON VAULTO", "TAMBIÉN DE VAULTO", "AUSSI PAR VAULTO", "TAMBÉM DA VAULTO", "VAULTO 出品", "VAULTO のほかのアプリ",
+        ]),
         "general.launch_at_login": row([
             "Open at login", "Запускать при входе", "Beim Anmelden öffnen", "Abrir al iniciar sesión", "Ouvrir à l'ouverture de session", "Abrir ao iniciar sessão", "登录时打开", "ログイン時に開く",
         ]),

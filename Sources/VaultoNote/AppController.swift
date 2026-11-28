@@ -92,6 +92,12 @@ final class AppController: ObservableObject {
     @Published var playSounds = Settings.playSounds {
         didSet { Settings.playSounds = playSounds }
     }
+    @Published var showInIsland = Settings.showInIsland {
+        didSet {
+            Settings.showInIsland = showInIsland
+            broadcaster.isEnabled = showInIsland
+        }
+    }
     @Published var showInDock = Settings.showInDock {
         didSet {
             Settings.showInDock = showInDock
@@ -124,6 +130,16 @@ final class AppController: ObservableObject {
     private let recorder = AudioRecorder()
     private let hotkey = HotkeyMonitor()
     private let hud = HUDController()
+    private lazy var broadcaster: DictationBroadcaster = {
+        let broadcaster = DictationBroadcaster()
+        broadcaster.isEnabled = showInIsland
+        return broadcaster
+    }()
+    /// Set when a dictation produced text, so the idle broadcast can say "done".
+    private var lastDictationSucceeded = false
+
+    /// Vaulto Island shows recording in the notch, so the bottom HUD would be a duplicate.
+    private var islandShowsRecording: Bool { showInIsland && VaultoIsland.isRunning && VaultoIsland.showsDictation }
     private let historyStore = HistoryStore()
     private let models = ModelManager()
     private let pasteLastHotKey = CarbonHotKey(id: 2)
@@ -154,6 +170,7 @@ final class AppController: ObservableObject {
         recorder.onLevel = { [weak self] level in
             self?.hud.setLevel(level)
             self?.level = level
+            self?.broadcaster.level(level)
         }
 
         hotkey.shortcut = shortcut
@@ -323,7 +340,7 @@ final class AppController: ObservableObject {
             try recorder.start()
             setPhase(.recording(started: Date()))
             // The window's record button shows its own state; the HUD is for other apps.
-            if !recordingFromWindow { hud.show(.recording(started: Date())) }
+            if !recordingFromWindow && !islandShowsRecording { hud.show(.recording(started: Date())) }
             playSound("Tink")
         } catch {
             hotkey.reset()
@@ -338,7 +355,7 @@ final class AppController: ObservableObject {
         recordingFromWindow = false
         playSound("Pop")
         setPhase(.transcribing)
-        if !fromWindow { hud.show(.transcribing) }
+        if !fromWindow && !islandShowsRecording { hud.show(.transcribing) }
 
         engine.transcribe(samples: samples, language: speechLanguage, prompt: vocabulary) { [weak self] result in
             guard let self else { return }
@@ -357,6 +374,7 @@ final class AppController: ObservableObject {
                     language: transcript.language,
                     audioSeconds: transcript.audioSeconds
                 ))
+                self.lastDictationSucceeded = true
                 self.history = self.historyStore.entries
                 self.deliver(transcript.text, fromWindow: fromWindow)
             case .failure(let error):
@@ -392,6 +410,13 @@ final class AppController: ObservableObject {
     private func setPhase(_ phase: Phase) {
         self.phase = phase
         if phase == .idle { level = 0 }
+        switch phase {
+        case .recording(let started): broadcaster.recording(started: started)
+        case .transcribing: broadcaster.transcribing()
+        case .idle:
+            broadcaster.idle(done: lastDictationSucceeded)
+            lastDictationSucceeded = false
+        }
         onPhaseChange?(phase)
     }
 

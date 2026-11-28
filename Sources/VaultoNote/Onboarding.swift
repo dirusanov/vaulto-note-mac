@@ -406,6 +406,9 @@ private struct PracticeStep: View {
                 modelStatus
                 if succeeded {
                     BigButton(title: L10n.t("onboarding.finish"), action: finish)
+                    if !VaultoIsland.isInstalled {
+                        VaultoIslandSuggestion().padding(.top, 6)
+                    }
                 } else {
                     SkipButton(title: L10n.t("onboarding.skip_practice"), action: finish)
                         .padding(.top, 4)

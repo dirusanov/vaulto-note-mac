@@ -932,6 +932,8 @@ struct GeneralPage: View {
                 }
             }
 
+            VaultoIslandSection(app: app)
+
             Section {
                 Toggle(isOn: Binding(get: { app.launchAtLogin }, set: { app.launchAtLogin = $0 })) {
                     RowLabel(title: L10n.t("general.launch_at_login"), detail: L10n.t("general.launch_at_login_detail"))

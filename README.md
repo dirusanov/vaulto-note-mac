@@ -56,6 +56,7 @@
 | 📋 **Clipboard-friendly** | Your previous clipboard is restored after pasting. |
 | 🌍 **8 interface languages** | English, Русский, Deutsch, Español, Français, Português, 中文, 日本語 — follows your system language. |
 | 🌓 **Native macOS feel** | SwiftUI, light & dark mode, menu bar icon, open at login, optional Dock icon. |
+| 🏝 **Works with Vaulto Island** | With [Vaulto Island](https://github.com/dirusanov/vaulto-island) running, your MacBook notch shows a red dot, timer and live waveform while you dictate. |
 
 ## Screenshots
 
@@ -193,6 +194,14 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test   # tests in
 - `Localization` — interface strings in 8 languages
 - `Snapshot` — renders screens, GIF frames and the banner for docs
 </details>
+
+## Vaulto Island
+
+[**Vaulto Island**](https://github.com/dirusanov/vaulto-island) is a free, open-source Dynamic Island for your MacBook notch: next-meeting countdown, one-click join, music. Install both and dictation moves into the notch — a red dot and your voice level on one side, a timer on the other, then a checkmark when the text lands. Only the recording state is shared between the apps, never your text or audio ([protocol](docs/ECOSYSTEM.md)).
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dirusanov/vaulto-island/main/docs/screenshots/dictation.png" alt="Vaulto Island showing a Vaulto Note recording in the MacBook notch" width="720">
+</p>
 
 ## Roadmap
 

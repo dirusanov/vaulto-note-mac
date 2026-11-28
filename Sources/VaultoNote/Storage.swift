@@ -90,6 +90,12 @@ enum Settings {
         set { defaults.set(newValue, forKey: "restoreClipboard") }
     }
 
+    /// Show recording in the Vaulto Island notch (when that app runs) instead of the HUD.
+    static var showInIsland: Bool {
+        get { bool("showInIsland", default: true) }
+        set { defaults.set(newValue, forKey: "showInIsland") }
+    }
+
     static var playSounds: Bool {
         get { bool("playSounds", default: true) }
         set { defaults.set(newValue, forKey: "playSounds") }
